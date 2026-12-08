@@ -86,6 +86,28 @@ singleuser:
   # Not needed on this on-prem cluster (no cloud metadata endpoint to protect).
   cloudMetadata:
     blockWithIptables: false
+  networkPolicy:
+    enabled: true
+    egressAllowRules:
+      cloudMetadataServer: false
+      dnsPortsCloudMetadataServer: false
+      dnsPortsKubeSystemNamespace: true
+      dnsPortsPrivateIPs: false
+      nonPrivateIPs: false        
+      privateIPs: false
+    egress:
+      - to:
+          - ipBlock:
+              cidr: 0.0.0.0/0
+              except:
+                - 10.0.0.0/8
+                - 172.16.0.0/12
+                - 192.168.0.0/16
+                - 169.254.0.0/16
+                - 128.117.0.0/16
+      - to:
+          - ipBlock:
+              cidr: 128.117.41.0/24
   uid: 1000
   fsGid: 100
   allowPrivilegeEscalation: false
